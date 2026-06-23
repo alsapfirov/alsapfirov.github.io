@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Влог о путешествиях • Форум</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background-color: #e6f5e6;
+            color: #1e3a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        :root {
+            --green-dark: #0f3b1f;
+            --green-mid: #1f7a3a;
+            --green-light: #4caf6e;
+            --green-bg: #d8ecd8;
+            --green-pale: #eaf9ea;
+            --green-shadow: rgba(30, 70, 40, 0.15);
+        }
+        
+        /* Навигация */
+        .navbar {
+            background-color: var(--green-dark);
+            padding: 0.8rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--green-light);
+            box-shadow: 0 4px 12px rgba(0, 30, 0, 0.2);
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #c8f0c8;
+            letter-spacing: 1px;
+        }
+        .logo i {
+            color: #8bde8b;
+            margin-right: 8px;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #d4f0d4;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #8bde8b;
+            color: #ffffff;
+        }
+        .nav-links a i {
+            margin-right: 6px;
+        }
+        .active-page {
+            border-bottom-color: #8bde8b !important;
+            color: #ffffff !important;
+        }
+
+        /* Контейнер */
+        .page-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 12px 28px var(--green-shadow);
+            border: 1px solid #b8dfb8;
+            margin-bottom: 2rem;
+        }
+        .card-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--green-dark);
+            border-left: 8px solid var(--green-light);
+            padding-left: 1.2rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card-title i {
+            color: var(--green-mid);
+            font-size: 1.8rem;
+        }
+
+        /* Статистика форума */
+        .forum-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            background: #eef9ee;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+        }
+        .stat-box {
+            text-align: center;
+        }
+        .stat-box .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+        .stat-box .label {
+            color: #1e4a2a;
+            font-size: 0.9rem;
+        }
+
+        /* Поиск и фильтры */
+        .forum-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 18px;
+            border: 2px solid #b8dbb8;
+            border-radius: 40px;
+            background: #f8fff8;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 4px rgba(70, 180, 90, 0.2);
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .btn-filter {
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 2px solid #b8dbb8;
+            background: white;
+            color: var(--green-dark);
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .btn-filter:hover {
+            background: var(--green-bg);
+        }
+        .btn-filter.active {
+            background: var(--green-mid);
+            color: white;
+            border-color: var(--green-mid);
+        }
+
+        /* Список тем */
+        .topic-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: #f6fcf6;
+            border-radius: 40px;
+            margin-bottom: 12px;
+            border: 1px solid #c6e6c6;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .topic-item:hover {
+            background: #edf9ed;
+            border-color: var(--green-light);
+            transform: translateX(5px);
+        }
+        .topic-item .topic-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+        .topic-item .topic-icon {
+            font-size: 1.5rem;
+            color: var(--green-mid);
+        }
+        .topic-item .topic-title {
+            font-weight: 600;
+            color: var(--green-dark);
+            font-size: 1.05rem;
+        }
+        .topic-item .topic-title small {
+            font-weight: 400;
+            color: #3a6a4a;
+            font-size: 0.85rem;
+            display: block;
+        }
+        .topic-item .topic-meta {
+            color: #1b502b;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .topic-item .topic-meta i {
+            margin-right: 4px;
+        }
+        .topic-item .topic-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .tag-sm {
+            background: var(--green-bg);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--green-dark);
+        }
+
+        /* Модальное окно для создания темы */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 30, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            width: 90%;
+            padding: 2rem;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-content h2 {
+            color: var(--green-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-content input,
+        .modal-content textarea,
+        .modal-content select {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border: 2px solid #b8dbb8;
+            border-radius: 40px;
+            background: #f8fff8;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .modal-content textarea {
+            min-height: 100px;
+            border-radius: 20px;
+            resize: vertical;
+        }
+        .modal-content input:focus,
+        .modal-content textarea:focus {
+            outline: none;
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 4px rgba(70, 180, 90, 0.2);
+        }
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: flex-end;
+        }
+        .btn-green {
+            background: var(--green-mid);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(30, 100, 40, 0.2);
+        }
+        .btn-green:hover {
+            background: #0f5a2a;
+            transform: scale(1.02);
+        }
+        .btn-gray {
+            background: #e0e0e0;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-gray:hover {
+            background: #ccc;
+        }
+        .btn-sm {
+            padding: 6px 18px;
+            font-size: 0.85rem;
+        }
+
+        /* Детали темы (комментарии) */
+        .topic-detail {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #d8ecd8;
+        }
+        .topic-detail.active {
+            display: block;
+        }
+        .comment-item {
+            background: #f6fcf6;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--green-light);
+        }
+        .comment-item .comment-author {
+            font-weight: 600;
+            color: var(--green-dark);
+        }
+        .comment-item .comment-date {
+            color: #3a6a4a;
+            font-size: 0.85rem;
+            margin-left: 1rem;
+        }
+        .comment-item .comment-text {
+            margin-top: 6px;
+            color: #1f402a;
+        }
+        .comment-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .comment-form input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 2px solid #b8dbb8;
+            border-radius: 40px;
+            background: #f8fff8;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+        .comment-form input:focus {
+            outline: none;
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 4px rgba(70, 180, 90, 0.2);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--green-mid);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Футер */
+        .footer {
+            background: var(--green-dark);
+            color: #c0e0c0;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--green-light);
+            margin-top: 1.5rem;
+        }
+        .footer i {
+            color: #8bde8b;
+            margin: 0 4px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .topic-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .topic-item .topic-meta {
+                white-space: normal;
+            }
+            .forum-toolbar {
+                flex-direction: column;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-tree"></i> TrailVlog</div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+            <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Вход</a>
+            <a href="register.html"><i class="fas fa-user-plus"></i> Регистрация</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> О нас</a>
+            <a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a>
+            <a href="forum.html" class="active-page"><i class="fas fa-comments"></i> Форум</a>
+            <a href="404.html"><i class="fas fa-exclamation-triangle"></i> 404</a>
+        </div>
+    </nav>
+
+    <!-- КОНТЕЙНЕР -->
+    <div class="page-container">
+        <div class="card">
+            <div class="card-title"><i class="fas fa-comments"></i> Форум путешественников</div>
+
+            <!-- Статистика -->
+            <div class="forum-stats">
+                <div class="stat-box"><div class="number" id="totalTopics">12</div><div class="label">Тем</div></div>
+                <div class="stat-box"><div class="number" id="totalPosts">47</div><div class="label">Сообщений</div></div>
+                <div class="stat-box"><div class="number" id="totalUsers">156</div><div class="label">Участников</div></div>
+                <div class="stat-box"><div class="number" id="lastActivity">Сегодня</div><div class="label">Последняя активность</div></div>
+            </div>
+
+            <!-- Панель инструментов -->
+            <div class="forum-toolbar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Поиск по форуму..." onkeyup="searchTopics()">
+                </div>
+                <div class="filter-buttons">
+                    <button class="btn-filter active" data-filter="all" onclick="filterTopics('all')">Все</button>
+                    <button class="btn-filter" data-filter="hot" onclick="filterTopics('hot')">🔥 Горячие</button>
+                    <button class="btn-filter" data-filter="new" onclick="filterTopics('new')">✨ Новые</button>
+                    <button class="btn-filter" data-filter="answered" onclick="filterTopics('answered')">✅ С ответами</button>
+                </div>
+                <button class="btn-green btn-sm" onclick="openModal()"><i class="fas fa-plus"></i> Создать тему</button>
+            </div>
+
+            <!-- Список тем -->
+            <div id="topicsList">
+                <!-- Темы будут добавлены через JavaScript -->
+            </div>
+
+            <!-- Детали темы -->
+            <div id="topicDetail" class="topic-detail">
+                <span class="back-link" onclick="closeTopicDetail()"><i class="fas fa-arrow-left"></i> Назад к списку</span>
+                <div id="topicContent"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-pen-fancy" style="color: var(--green-mid);"></i> Новая тема</h2>
+            <input type="text" id="newTopicTitle" placeholder="Заголовок темы">
+            <select id="newTopicCategory">
+                <option value="Общее">Общее</option>
+                <option value="Походы">Походы</option>
+                <option value="Снаряжение">Снаряжение</option>
+                <option value="Фото/Видео">Фото/Видео</option>
+                <option value="Маршруты">Маршруты</option>
+                <option value="Советы">Советы</option>
+            </select>
+            <textarea id="newTopicText" placeholder="Текст сообщения..."></textarea>
+            <input type="text" id="newTopicTags" placeholder="Теги через запятую (например: горы, лес, палатка)">
+            <div class="modal-actions">
+                <button class="btn-gray" onclick="closeModal()">Отмена</button>
+                <button class="btn-green" onclick="createTopic()"><i class="fas fa-check"></i> Опубликовать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <div class="footer">
+        <i class="fas fa-tree"></i> TrailVlog • зеленый влог о путешествиях <i class="fas fa-leaf"></i> • 2026
+    </div>
+
+    <script>
+        // ===== ДАННЫЕ ФОРУМА =====
+        let topics = [{
+            id: 1,
+            title: 'Как подготовиться к походу в лес?',
+            category: 'Походы',
+            author: 'Елена_Треккер',
+            date: '2026-06-22',
+            views: 342,
+            replies: 12,
+            tags: ['поход', 'снаряжение', 'лес'],
+            text: 'Друзья, поделитесь опытом! Что взять с собой в лес на 3 дня? Особенно интересует список еды и аптечки.',
+            comments: [
+                { author: 'Сергей_Север', date: '2026-06-22 14:30', text: 'Обязательно возьмите горелку и сублимированную еду. Аптечка: бинты, антисептик, обезболивающее.' },
+                { author: 'Анна_ВелоГрин', date: '2026-06-22 15:45', text: 'Не забудьте power bank и фонарик! Лес темнеет быстро.' }
+            ]
+        }, {
+            id: 2,
+            title: 'Лучшие зеленые маршруты Карелии',
+            category: 'Маршруты',
+            author: 'Сергей_Север',
+            date: '2026-06-20',
+            views: 215,
+            replies: 8,
+            tags: ['карелия', 'маршруты', 'озера'],
+            text: 'Планирую поездку в Карелию. Какие маршруты считаете самыми живописными? Интересуют озера и леса.',
+            comments: [
+                { author: 'Дмитрий_Водный', date: '2026-06-21 09:20', text: 'Озеро Янисъярви — обязательно! И водопад Кивач.' }
+            ]
+        }, {
+            id: 3,
+            title: 'Снаряжение для вело-влога',
+            category: 'Снаряжение',
+            author: 'Анна_ВелоГрин',
+            date: '2026-06-18',
+            views: 567,
+            replies: 23,
+            tags: ['вело', 'снаряжение', 'влог'],
+            text: 'Какую экшн-камеру лучше взять для велопутешествий? Рассматриваю GoPro и DJI. Нужен стабилизатор?',
+            comments: [
+                { author: 'Максим_Trail', date: '2026-06-19 11:00', text: 'GoPro 11 — топ. Стабилизатор не нужен, у неё отличная стабилизация.' },
+                { author: 'Екатерина_Влог', date: '2026-06-19 13:20', text: 'Я использую DJI Action 3 — довольна, и цена адекватная.' }
+            ]
+        }, {
+            id: 4,
+            title: 'Озера и реки: где снимать красиво?',
+            category: 'Фото/Видео',
+            author: 'Дмитрий_Водный',
+            date: '2026-06-15',
+            views: 128,
+            replies: 5,
+            tags: ['фото', 'озера', 'реки'],
+            text: 'Ищу места с прозрачной водой и красивыми отражениями. Где в средней полосе самые фотогеничные озера?',
+            comments: []
+        }, {
+            id: 5,
+            title: 'Зеленый туризм: как не навредить природе?',
+            category: 'Советы',
+            author: 'Эко_Турист',
+            date: '2026-06-14',
+            views: 89,
+            replies: 14,
+            tags: ['экология', 'туризм', 'советы'],
+            text: 'Хочу сделать свой влог экологичным. Какие правила стоит соблюдать, чтобы минимизировать влияние на природу?',
+            comments: [
+                { author: 'Алексей_Лес', date: '2026-06-14 18:00', text: 'Забирайте мусор с собой, используйте биоразлагаемую косметику.' }
+            ]
+        }, {
+            id: 6,
+            title: 'Ночлег в палатке: советы новичкам',
+            category: 'Походы',
+            author: 'Новичок_2026',
+            date: '2026-06-12',
+            views: 456,
+            replies: 31,
+            tags: ['палатка', 'ночлег', 'советы'],
+            text: 'Первый раз собираюсь с ночевкой. Какие ошибки чаще всего допускают новички?',
+            comments: [
+                { author: 'Опытный_Турист', date: '2026-06-13 08:30', text: 'Главная ошибка — брать слишком тяжелую палатку. Берите легкую!' },
+                { author: 'Лесник', date: '2026-06-13 10:15', text: 'И проверьте палатку на герметичность до похода!' }
+            ]
+        }, {
+            id: 7,
+            title: 'Лучшие треккинговые палки 2026',
+            category: 'Снаряжение',
+            author: 'Горный_Дух',
+            date: '2026-06-10',
+            views: 234,
+            replies: 9,
+            tags: ['палки', 'треккинг', 'снаряжение'],
+            text: 'Как выбрать треккинговые палки? На что обратить внимание? Бюджет до 5000 рублей.',
+            comments: [
+                { author: 'Андрей_поход', date: '2026-06-11 12:00', text: 'Берите с антишоком и быстрой фиксацией.' }
+            ]
+        }, {
+            id: 8,
+            title: 'Топ-5 горных маршрутов для начинающих',
+            category: 'Маршруты',
+            author: 'Вершина_2026',
+            date: '2026-06-08',
+            views: 678,
+            replies: 42,
+            tags: ['горы', 'маршруты', 'новички'],
+            text: 'Какие горы подойдут для первого восхождения? Хочу попробовать, но боюсь сложных маршрутов.',
+            comments: [
+                { author: 'Альпинист_Стажер', date: '2026-06-09 07:45', text: 'Эльбрус с юга — классика для новичков.' },
+                { author: 'Горный_Гид', date: '2026-06-09 09:30', text: 'Начните с Казбека — отличный вариант!' }
+            ]
+        }, {
+            id: 9,
+            title: 'Как снимать звездное небо в походе?',
+            category: 'Фото/Видео',
+            author: 'Ночной_Фотограф',
+            date: '2026-06-06',
+            views: 189,
+            replies: 7,
+            tags: ['фото', 'небо', 'астрофото'],
+            text: 'Какие настройки камеры нужны для съемки звездного неба? Есть ли бюджетные штативы?',
+            comments: []
+        }, {
+            id: 10,
+            title: 'Лучшие лесные тропы Подмосковья',
+            category: 'Маршруты',
+            author: 'Москвич_ВЛесу',
+            date: '2026-06-05',
+            views: 312,
+            replies: 18,
+            tags: ['подмосковье', 'лес', 'тропы'],
+            text: 'Какие лесные маршруты в Подмосковье самые красивые? Хочу однодневный поход.',
+            comments: [
+                { author: 'Эко_Турист', date: '2026-06-06 14:00', text: 'Тропа в Лосином острове — шикарная!' }
+            ]
+        }, {
+            id: 11,
+            title: 'Велосипедные маршруты по Золотому кольцу',
+            category: 'Маршруты',
+            author: 'ВелоПутешественник',
+            date: '2026-06-03',
+            views: 145,
+            replies: 4,
+            tags: ['вело', 'золотоекольцо', 'маршруты'],
+            text: 'Планирую велотур по Золотому кольцу. Какие города обязательно посетить?',
+            comments: []
+        }, {
+            id: 12,
+            title: 'Как вести влог в походе: лайфхаки',
+            category: 'Советы',
+            author: 'Влогер_ВПути',
+            date: '2026-06-01',
+            views: 423,
+            replies: 27,
+            tags: ['влог', 'советы', 'съемка'],
+            text: 'Как организовать съемку в походе, чтобы не тащить кучу техники? Делитесь опытом!',
+            comments: [
+                { author: 'Анна_ВелоГрин', date: '2026-06-02 10:00', text: 'Использую смартфон + экшн-камеру. Этого достаточно.' },
+                { author: 'Максим_Trail', date: '2026-06-02 12:30', text: 'Берите монопод — он легкий и дает хорошие ракурсы.' }
+            ]
+        }];
+
+        let currentFilter = 'all';
+        let currentTopicId = null;
+        let nextId = 13;
+
+        // ===== ОТОБРАЖЕНИЕ СПИСКА ТЕМ =====
+        function renderTopics(filteredTopics) {
+            const list = document.getElementById('topicsList');
+            if (!filteredTopics) filteredTopics = topics;
+
+            if (filteredTopics.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align:center; padding:2rem; color:#3a6a4a;">
+                        <i class="fas fa-leaf" style="font-size:3rem; opacity:0.4;"></i>
+                        <p style="margin-top:1rem;">Тем не найдено. Создайте первую тему!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filteredTopics.map(topic => `
+                <div class="topic-item" onclick="openTopicDetail(${topic.id})">
+                    <div class="topic-left">
+                        <div class="topic-icon"><i class="fas fa-${getTopicIcon(topic.category)}"></i></div>
+                        <div>
+                            <div class="topic-title">
+                                ${topic.title}
+                                <small>${topic.category} • ${topic.author}</small>
+                            </div>
+                            <div class="topic-tags">
+                                ${topic.tags.map(tag => `<span class="tag-sm">#${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="topic-meta">
+                        <div><i class="far fa-eye"></i> ${topic.views}</div>
+                        <div><i class="far fa-comment"></i> ${topic.replies}</div>
+                        <div><i class="far fa-calendar-alt"></i> ${formatDate(topic.date)}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateStats();
+        }
+
+        function getTopicIcon(category) {
+            const icons = {
+                'Походы': 'hiking',
+                'Снаряжение': 'campground',
+                'Фото/Видео': 'camera',
+                'Маршруты': 'route',
+                'Советы': 'lightbulb',
+                'Общее': 'comments'
+            };
+            return icons[category] || 'circle';
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' });
+        }
+
+        function updateStats() {
+            document.getElementById('totalTopics').textContent = topics.length;
+            const totalPosts = topics.reduce((sum, t) => sum + t.replies, 0);
+            document.getElementById('totalPosts').textContent = totalPosts;
+            // Имитация пользователей
+            document.getElementById('totalUsers').textContent = Math.floor(100 + topics.length * 4.7);
+        }
+
+        // ===== ПОИСК =====
+        function searchTopics() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!query) {
+                applyFilter(currentFilter);
+                return;
+            }
+            const filtered = topics.filter(t =>
+                t.title.toLowerCase().includes(query) ||
+                t.text.toLowerCase().includes(query) ||
+                t.author.toLowerCase().includes(query) ||
+                t.tags.some(tag => tag.includes(query))
+            );
+            renderTopics(filtered);
+        }
+
+        // ===== ФИЛЬТРЫ =====
+        function filterTopics(filter) {
+            currentFilter = filter;
+            // Обновить активные кнопки
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === filter) btn.classList.add('active');
+            });
+            applyFilter(filter);
+        }
+
+        function applyFilter(filter) {
+            let filtered = [...topics];
+            if (filter === 'hot') {
+                filtered.sort((a, b) => (b.views + b.replies * 3) - (a.views + a.replies * 3));
+            } else if (filter === 'new') {
+                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (filter === 'answered') {
+                filtered = filtered.filter(t => t.replies > 0);
+            } else {
+                // 'all' - сортировка по дате (новые сверху)
+                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            }
+            renderTopics(filtered);
+        }
+
+        // ===== ДЕТАЛИ ТЕМЫ =====
+        function openTopicDetail(topicId) {
+            const topic = topics.find(t => t.id === topicId);
+            if (!topic) return;
+            currentTopicId = topicId;
+
+            // Увеличить просмотры
+            topic.views++;
+            document.getElementById('topicsList').style.display = 'none';
+            document.getElementById('topicDetail').classList.add('active');
+
+            const container = document.getElementById('topicContent');
+            container.innerHTML = `
+                <div style="margin-bottom:1.5rem;">
+                    <h2 style="color: var(--green-dark);">${topic.title}</h2>
+                    <div style="color:#3a6a4a; margin:8px 0;">
+                        <i class="fas fa-user"></i> ${topic.author} • 
+                        <i class="far fa-calendar-alt"></i> ${topic.date} • 
+                        <i class="far fa-eye"></i> ${topic.views} просмотров • 
+                        <i class="far fa-comment"></i> ${topic.replies} ответов
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+                        ${topic.tags.map(tag => `<span class="tag-sm">#${tag}</span>`).join('')}
+                        <span class="tag-sm" style="background:var(--green-light); color:white;">${topic.category}</span>
+                    </div>
+                    <div style="background:#f6fcf6; padding:1.2rem; border-radius:20px; border-left:6px solid var(--green-light);">
+                        ${topic.text}
+                    </div>
+                </div>
+                <div style="margin-top:1.5rem;">
+                    <h4 style="color: var(--green-dark);"><i class="fas fa-comments"></i> Ответы (${topic.comments.length})</h4>
+                    ${topic.comments.length === 0 ? '<p style="color:#3a6a4a; padding:1rem;">Пока нет ответов. Будьте первым!</p>' : ''}
+                    ${topic.comments.map(c => `
+                        <div class="comment-item">
+                            <div>
+                                <span class="comment-author"><i class="fas fa-user"></i> ${c.author}</span>
+                                <span class="comment-date"><i class="far fa-clock"></i> ${c.date}</span>
+                            </div>
+                            <div class="comment-text">${c.text}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="comment-form">
+                    <input type="text" id="commentInput" placeholder="Ваш ответ..." onkeypress="if(event.key==='Enter') addComment(${topic.id})">
+                    <button class="btn-green btn-sm" onclick="addComment(${topic.id})"><i class="fas fa-paper-plane"></i> Ответить</button>
+                </div>
+            `;
+        }
+
+        function closeTopicDetail() {
+            document.getElementById('topicsList').style.display = 'block';
+            document.getElementById('topicDetail').classList.remove('active');
+            renderTopics();
+        }
+
+        function addComment(topicId) {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const topic = topics.find(t => t.id === topicId);
+            if (!topic) return;
+
+            topic.comments.push({
+                author: 'Вы (тестовый пользователь)',
+                date: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                text: text
+            });
+            topic.replies++;
+            input.value = '';
+            openTopicDetail(topicId);
+            updateStats();
+        }
+
+        // ===== МОДАЛЬНОЕ ОКНО =====
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+            document.getElementById('newTopicTitle').value = '';
+            document.getElementById('newTopicText').value = '';
+            document.getElementById('newTopicTags').value = '';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function createTopic() {
+            const title = document.getElementById('newTopicTitle').value.trim();
+            const text = document.getElementById('newTopicText').value.trim();
+            const category = document.getElementById('newTopicCategory').value;
+            const tagsStr = document.getElementById('newTopicTags').value.trim();
+
+            if (!title || !text) {
+                alert('Пожалуйста, заполните заголовок и текст темы.');
+                return;
+            }
+
+            const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(t => t) : [];
+
+            const newTopic = {
+                id: nextId++,
+                title: title,
+                category: category,
+                author: 'Вы (тестовый пользователь)',
+                date: new Date().toISOString().slice(0, 10),
+                views: 0,
+                replies: 0,
+                tags: tags,
+                text: text,
+                comments: []
+            };
+
+            topics.unshift(newTopic);
+            closeModal();
+            applyFilter('all');
+            updateStats();
+
+            // Сбросить фильтры
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === 'all') btn.classList.add('active');
+            });
+            currentFilter = 'all';
+
+            // Показать уведомление
+            showNotification('✅ Тема создана!');
+        }
+
+        // ===== УВЕДОМЛЕНИЕ =====
+        function showNotification(text) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed; bottom: 30px; right: 30px;
+                background: var(--green-dark); color: white;
+                padding: 16px 28px; border-radius: 60px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+                font-weight: 500; z-index: 999;
+                animation: slideIn 0.3s ease;
+                border-left: 6px solid var(--green-light);
+            `;
+            notif.textContent = text;
+            document.body.appendChild(notif);
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                notif.style.transition = '0.5s';
+                setTimeout(() => notif.remove(), 500);
+            }, 3000);
+        }
+
+        // ===== ЗАКРЫТЬ МОДАЛ ПО ESC =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        renderTopics();
+        updateStats();
+
+        // Добавим стиль для анимации уведомлений
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>

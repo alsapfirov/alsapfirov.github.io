@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Влог о путешествиях • О нас</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background-color: #e6f5e6; color: #1e3a2e; min-height: 100vh; display: flex; flex-direction: column; }
+        :root { --green-dark: #0f3b1f; --green-mid: #1f7a3a; --green-light: #4caf6e; --green-shadow: rgba(30,70,40,0.15); }
+        .navbar { background-color: var(--green-dark); padding: 0.8rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 4px solid var(--green-light); box-shadow: 0 4px 12px rgba(0,30,0,0.2); }
+        .logo { font-size: 1.7rem; font-weight: 700; color: #c8f0c8; letter-spacing: 1px; }
+        .logo i { color: #8bde8b; margin-right: 8px; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; }
+        .nav-links a { color: #d4f0d4; text-decoration: none; font-weight: 500; padding: 0.4rem 0.2rem; border-bottom: 2px solid transparent; transition: 0.2s; font-size: 1rem; }
+        .nav-links a:hover { border-bottom-color: #8bde8b; color: #ffffff; }
+        .nav-links a i { margin-right: 6px; }
+        .active-page { border-bottom-color: #8bde8b !important; color: #ffffff !important; }
+        .page-container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; width: 100%; }
+        .card { background: #ffffff; border-radius: 28px; padding: 2rem 2.2rem; box-shadow: 0 12px 28px var(--green-shadow); border: 1px solid #b8dfb8; margin-bottom: 2rem; }
+        .card-title { font-size: 2rem; font-weight: 600; color: var(--green-dark); border-left: 8px solid var(--green-light); padding-left: 1.2rem; margin-bottom: 1.8rem; display: flex; align-items: center; gap: 12px; }
+        .card-title i { color: var(--green-mid); font-size: 1.8rem; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+        .about-grid ul { list-style: none; margin-top: 12px; line-height: 2.2; }
+        .about-grid ul li i { color: var(--green-mid); margin-right: 8px; }
+        .footer { background: var(--green-dark); color: #c0e0c0; padding: 1.5rem 2rem; text-align: center; border-top: 3px solid var(--green-light); margin-top: 1.5rem; }
+        .footer i { color: #8bde8b; margin: 0 4px; }
+        @media (max-width: 700px) { .navbar { flex-direction: column; align-items: stretch; gap: 0.8rem; } .nav-links { justify-content: center; } .about-grid { grid-template-columns: 1fr; } .card { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-tree"></i> TrailVlog</div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+            <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Вход</a>
+            <a href="register.html"><i class="fas fa-user-plus"></i> Регистрация</a>
+            <a href="about.html" class="active-page"><i class="fas fa-info-circle"></i> О нас</a>
+            <a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a>
+            <a href="forum.html"><i class="fas fa-comments"></i> Форум</a>
+            <a href="404.html"><i class="fas fa-exclamation-triangle"></i> 404</a>
+        </div>
+    </nav>
+    <div class="page-container">
+        <div class="card">
+            <div class="card-title"><i class="fas fa-seedling"></i> О нас</div>
+            <div class="about-grid">
+                <div>
+                    <p style="font-size: 1.1rem; line-height: 1.6;"><strong>🌿 TrailVlog</strong> — это сообщество путешественников, которые вдохновляются зеленью, лесами и горами. Мы делимся маршрутами, советами и фотографиями, чтобы каждый мог найти свой путь к природе.</p>
+                    <p style="margin-top: 1rem; background: #e3f3e3; padding: 1rem; border-radius: 24px;"><i class="fas fa-quote-left" style="color: var(--green-light);"></i> Наша миссия — показать красоту планеты через призму устойчивого туризма и любви к зелёному.</p>
+                </div>
+                <div style="background: #eaf9ea; padding: 1.6rem; border-radius: 28px;">
+                    <h4 style="color: var(--green-dark);"><i class="fas fa-bullseye"></i> Наши ценности</h4>
+                    <ul>
+                        <li><i class="fas fa-leaf"></i> Экологичность</li>
+                        <li><i class="fas fa-hiking"></i> Активный отдых</li>
+                        <li><i class="fas fa-camera"></i> Визуальный дневник</li>
+                        <li><i class="fas fa-users"></i> Открытое сообщество</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><i class="fas fa-tree"></i> TrailVlog • зеленый влог о путешествиях <i class="fas fa-leaf"></i> • 2026</div>
+</body>
+</html>

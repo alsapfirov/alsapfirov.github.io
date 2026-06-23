@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Влог о путешествиях • 404</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background-color: #e6f5e6; color: #1e3a2e; min-height: 100vh; display: flex; flex-direction: column; }
+        :root { --green-dark: #0f3b1f; --green-mid: #1f7a3a; --green-light: #4caf6e; --green-shadow: rgba(30,70,40,0.15); }
+        .navbar { background-color: var(--green-dark); padding: 0.8rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 4px solid var(--green-light); box-shadow: 0 4px 12px rgba(0,30,0,0.2); }
+        .logo { font-size: 1.7rem; font-weight: 700; color: #c8f0c8; letter-spacing: 1px; }
+        .logo i { color: #8bde8b; margin-right: 8px; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; }
+        .nav-links a { color: #d4f0d4; text-decoration: none; font-weight: 500; padding: 0.4rem 0.2rem; border-bottom: 2px solid transparent; transition: 0.2s; font-size: 1rem; }
+        .nav-links a:hover { border-bottom-color: #8bde8b; color: #ffffff; }
+        .nav-links a i { margin-right: 6px; }
+        .active-page { border-bottom-color: #8bde8b !important; color: #ffffff !important; }
+        .page-container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; width: 100%; }
+        .card { background: #ffffff; border-radius: 28px; padding: 2rem 2.2rem; box-shadow: 0 12px 28px var(--green-shadow); border: 1px solid #b8dfb8; margin-bottom: 2rem; }
+        .error-404 { text-align: center; padding: 2rem 0; }
+        .error-404 .big-icon { font-size: 6rem; color: var(--green-light); opacity: 0.5; }
+        .error-404 h1 { font-size: 5rem; color: var(--green-dark); }
+        .error-404 p { font-size: 1.4rem; color: #1f502f; }
+        .error-404 a { color: var(--green-mid); font-weight: 600; text-decoration: none; }
+        .error-404 a:hover { text-decoration: underline; }
+        .footer { background: var(--green-dark); color: #c0e0c0; padding: 1.5rem 2rem; text-align: center; border-top: 3px solid var(--green-light); margin-top: 1.5rem; }
+        .footer i { color: #8bde8b; margin: 0 4px; }
+        @media (max-width: 700px) { .navbar { flex-direction: column; align-items: stretch; gap: 0.8rem; } .nav-links { justify-content: center; } .card { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-tree"></i> TrailVlog</div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+            <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Вход</a>
+            <a href="register.html"><i class="fas fa-user-plus"></i> Регистрация</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> О нас</a>
+            <a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a>
+            <a href="forum.html"><i class="fas fa-comments"></i> Форум</a>
+            <a href="404.html" class="active-page"><i class="fas fa-exclamation-triangle"></i> 404</a>
+        </div>
+    </nav>
+    <div class="page-container">
+        <div class="card">
+            <div class="error-404">
+                <div class="big-icon"><i class="fas fa-tree"></i></div>
+                <h1>404</h1>
+                <p><i class="fas fa-compass" style="color: var(--green-light);"></i> Страница заблудилась в лесу</p>
+                <p style="font-size: 1rem; margin-top: 0.5rem;">Но вы всегда можете вернуться на <a href="index.html">главную</a> или в <a href="forum.html">форум</a>.</p>
+                <div style="margin-top: 2rem; font-size: 4rem; opacity: 0.3;">🌲🌿🌳</div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><i class="fas fa-tree"></i> TrailVlog • зеленый влог о путешествиях <i class="fas fa-leaf"></i> • 2026</div>
+</body>
+</html>
